@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoW Decor Compare</title>
+<style>
+:root{color-scheme:dark;--bg:#11151d;--panel:#1b222e;--panel2:#202a37;--line:#34404e;--text:#e9edf4;--muted:#9ba9bb;--gold:#f0cb89;--green:#77d4aa;--amber:#f1ba6b;--blue:#8fb9f5;--red:#ff9b97;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:34px 24px 55px}header{display:flex;align-items:center;gap:15px;margin-bottom:24px}header .logo{width:46px;height:46px;border:1px solid #806b49;border-radius:12px;background:#302b25;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:24px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:20px;letter-spacing:-.3px}h3{font-size:16px}header p,.muted{color:var(--muted);font-size:13px}header .privacy{margin-left:auto;color:var(--green);font-size:12px;font-weight:600;white-space:nowrap}section{margin-bottom:20px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:20px}.intro{color:var(--muted);margin:4px 0 16px}.file-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.drop{border:1.5px dashed #52647a;border-radius:10px;padding:19px 15px;background:#151d28;text-align:left;min-height:145px;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}.drop:hover,.drop.dragging{border-color:var(--gold);background:#252c34}.drop.loaded{border-style:solid;border-color:#467e67}.drop.error{border-color:var(--red)}.drop .kind{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1px}.drop strong{font-size:17px;overflow-wrap:anywhere}.drop small{color:var(--muted);font-size:12px}.drop .file-state{font-size:12px;color:var(--green);margin-top:7px;overflow-wrap:anywhere}.drop.error .file-state{color:var(--red)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:2px solid var(--gold);outline-offset:3px}.drop .choose{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}button{background:#293647;border:1px solid #46576d;color:var(--text);padding:8px 13px;border-radius:7px;font:inherit;font-size:13px;cursor:pointer;font-weight:600}button:hover{background:#35465b}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--gold);border-color:var(--gold);color:#241c13}button.primary:hover{background:#ffe0a5}.spacer{flex:1}.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}.status.error{color:var(--red)}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:32px;line-height:1.2;font-weight:730;letter-spacing:-1px;margin-top:6px;font-variant-numeric:tabular-nums}.stat .desc{font-size:11px;color:var(--muted);margin-top:3px}.green{color:var(--green)}.amber{color:var(--amber)}.blue{color:var(--blue)}.notes{border:1px solid #584c35;background:#29261f;border-radius:9px;padding:12px 14px;color:#e6d8bb;font-size:13px;margin-bottom:20px}.notes ul{padding-left:19px;margin:5px 0 0}.result-head{display:flex;align-items:start;gap:12px;flex-wrap:wrap;justify-content:space-between}#progressLabel{font-size:13px;color:var(--green);font-weight:600}.progress{height:7px;background:#303c48;border-radius:8px;overflow:hidden;margin:14px 0}.progress div{height:100%;background:var(--green);width:0%;transition:width .15s}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0 15px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{padding:6px 10px;background:transparent;border-color:transparent;font-size:12px;color:var(--muted)}.tabs button[aria-pressed="true"]{background:#354459;border-color:#526782;color:var(--text)}.query{flex:1;min-width:168px;border:1px solid #48596e;border-radius:7px;background:#131b25;color:var(--text);font:inherit;font-size:13px;padding:8px 10px;max-width:290px}.toggle{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}.group{border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.group-heading{padding:12px 14px;background:var(--panel2);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.group-heading .count{margin-left:auto;color:var(--muted);font-size:12px}.group-heading p{font-size:12px;color:var(--muted);margin-top:2px}.item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-top:1px solid #303c4b}.item:first-child{border-top:0}.item .item-text{flex:1;min-width:0}.item-name{font-weight:600;overflow-wrap:anywhere}.item-meta{font-size:11px;color:var(--muted);margin-top:2px}.item.checked .item-name{text-decoration:line-through;color:var(--muted)}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;flex:none;cursor:pointer}.copy-name{font-size:11px;padding:5px 9px;background:transparent;color:var(--muted)}.copy-name:hover{color:var(--text)}.empty{padding:24px;text-align:center;color:var(--muted)}.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tip{margin-top:18px;color:var(--muted);font-size:13px}details{color:var(--muted);font-size:13px}details summary{cursor:pointer;font-weight:600;color:var(--text)}details ol{padding-left:20px;margin-bottom:0}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:20px 12px 40px}header{gap:10px;flex-wrap:wrap}header .privacy{margin-left:0}h1{font-size:23px}.panel{padding:14px}.file-grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.drop{min-height:110px}.filters{gap:8px}.query{max-width:100%;flex-basis:100%}.item{gap:8px}.copy-name{white-space:nowrap}.item-meta{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true">W</div><div><h1>WoW Decor Compare</h1><p>DumpDecor × Data for Azeroth</p></div><span class="privacy">● Offline · Files stay on your device</span></header>
+<section class="panel">
+  <h2>Import your collection</h2><p class="intro">Drop both files below. The comparison runs automatically.</p>
+  <div class="file-grid">
+    <label class="drop" id="luaDrop"><span class="kind">In-game collection</span><strong>DumpDecor.lua</strong><small>Drag and drop or <span class="choose">choose Lua file</span></small><span class="file-state" id="luaState">Waiting for file</span><input id="luaInput" type="file" accept=".lua" aria-label="Select DumpDecor Lua file"></label>
+    <label class="drop" id="csvDrop"><span class="kind">Website collection</span><strong>Data for Azeroth CSV</strong><small>Drag and drop or <span class="choose">choose CSV file</span></small><span class="file-state" id="csvState">Waiting for file</span><input id="csvInput" type="file" accept=".csv,text/csv" aria-label="Select Data for Azeroth CSV file"></label>
+  </div>
+  <div class="actions"><button class="primary" id="compare" disabled>Compare files</button><button id="reset">Clear files</button><span class="spacer"></span><span class="muted">Matches by decor ID, not by name</span></div>
+  <div class="status" id="status" role="status" aria-live="polite">Select your two exports to begin.</div>
+</section>
+<section id="results" hidden>
+  <div class="summary" id="summary"></div>
+  <div class="notes" id="notes"></div>
+  <div class="panel">
+    <div class="result-head"><div><h2>Decor checklist</h2><p class="muted">Check off items after you place or redeem them. Progress lasts until you compare again or close this page.</p></div><span id="progressLabel"></span></div>
+    <div class="progress" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar"></div></div>
+    <div class="filters"><div class="tabs" id="tabs" role="group" aria-label="Filter results"></div><input class="query" id="search" type="search" placeholder="Search decor or ID…" aria-label="Search decor or ID"><label class="toggle"><input type="checkbox" id="hideDone"> Hide completed</label></div>
+    <div id="groups"></div>
+    <div class="result-actions"><button class="primary" id="copyRemaining">Copy remaining names</button><button id="exportCsv">Export checklist CSV</button><button id="clearChecks">Uncheck all</button></div>
+    <p class="tip" id="actionStatus" aria-live="polite"></p>
+    <p class="tip">After placing your decor, pick it up if desired, fully exit WoW, and refresh your character on Data for Azeroth. Export fresh files to check again.</p>
+  </div>
+</section>
+<section class="panel"><details><summary>Where to get your files</summary><ol><li>Refresh your DumpDecor export in WoW, then log out or reload to save it. Look in your WoW installation under <code>_retail_\WTF\Account\&lt;account&gt;\SavedVariables\DumpDecor.lua</code>.</li><li>Open your character's decor collection on Data for Azeroth. Download its CSV (an uncollected-only export is fine; an all-items export also works).</li><li>Drop both files here. For the most accurate comparison, create the exports close together.</li></ol></details></section>
+<footer>Independent local utility · No WoW login or network requests required</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const GROUPS={
+ place:{label:"Place these decor items",short:"Place",desc:"Positive quantity, stored count, or placed count in the Lua export.",color:"green"},
+ redeem:{label:"Redeem first",short:"Redeem",desc:"No directly available quantity; DumpDecor reports redeemable copies.",color:"amber"},
+ verify:{label:"Verify in game",short:"Verify",desc:"Ownership recorded but quantity or redemption state is unclear.",color:"blue"},
+ absent:{label:"Not in DumpDecor's owned collection",short:"Not in Lua",desc:"Data for Azeroth lists these as uncollected; no positive ownership in the Lua export.",color:""}
+};
+const CATEGORIES=["place","redeem","verify","absent"];
+let files={lua:null,csv:null},errors={lua:"",csv:""},serial={lua:0,csv:0},model=null,checked=new Set(),tab="all";
+function fail(message){throw new Error(message)}
+// Parse Lua saved variables as data only. No evaluation or execution of Lua.
+function luaString(s,i){
+ const quote=s[i++]; let out="";
+ while(i<s.length){
+  let c=s[i++]; if(c===quote)return [out,i];
+  if(c!=="\\"){out+=c;continue}
+  c=s[i++]; if(c===undefined)fail("Unterminated Lua escape.");
+  if(c==="\n"){out+="\n";continue} if(c==="\r"){if(s[i]==="\n")i++;out+="\n";continue}
+  if(c==="z"){while(/\s/.test(s[i]||"")&&i<s.length)i++;continue}
+  if(c==="x"){const h=s.slice(i,i+2);if(!/^[0-9a-f]{2}$/i.test(h))fail("Invalid Lua hex escape.");out+=String.fromCharCode(parseInt(h,16));i+=2;continue}
+  if(/[0-9]/.test(c)){let d=c;while(d.length<3&&/[0-9]/.test(s[i]||""))d+=s[i++];out+=String.fromCharCode(Number(d));continue}
+  if(c==="u"&&s[i]==="{"){const end=s.indexOf("}",i);if(end<0)fail("Invalid Lua Unicode escape.");const h=s.slice(i+1,end);if(!/^[0-9a-f]+$/i.test(h))fail("Invalid Lua Unicode escape.");out+=String.fromCodePoint(parseInt(h,16));i=end+1;continue}
+  const escapes={a:"\x07",b:"\b",f:"\f",n:"\n",r:"\r",t:"\t",v:"\v"};out+=escapes[c]??c;
+ }
+ fail("Unterminated Lua string.");
+}
+function tokenizeLua(source){
+ const s=source.replace(/^\uFEFF/,""), t=[];let i=0;
+ while(i<s.length){
+  const c=s[i];if(/\s/.test(c)){i++;continue}
+  if(s.startsWith("--",i)){i+=2;const m=s.slice(i,i+100).match(/^\[(=*)\[/);if(m){const end=s.indexOf("]"+m[1]+"]",i+m[0].length);if(end<0)fail("Unterminated Lua comment.");i=end+m[0].length}else{const end=s.indexOf("\n",i);i=end<0?s.length:end}continue}
+  if(c==='"'||c==="'"){const v=luaString(s,i);t.push({kind:"string",value:v[0]});i=v[1];continue}
+  if(c==="["){const m=s.slice(i,i+100).match(/^\[(=*)\[/);if(m){const end=s.indexOf("]"+m[1]+"]",i+m[0].length);if(end<0)fail("Unterminated Lua long string.");t.push({kind:"string",value:s.slice(i+m[0].length,end).replace(/^\r?\n/,"")});i=end+m[0].length;continue}}
+  if("{}[]=,;".includes(c)){t.push({kind:c,value:c});i++;continue}
+  if(/[\d.+-]/.test(c)){const m=s.slice(i,i+100).match(/^[+-]?(?:0x[\da-f]+|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)/i);if(m){const n=Number(m[0]);if(!Number.isFinite(n))fail("Invalid Lua number.");t.push({kind:"number",value:n});i+=m[0].length;continue}}
+  if(/[A-Za-z_]/.test(c)){let j=i+1;while(/[A-Za-z_0-9]/.test(s[j]||""))j++;t.push({kind:"word",value:s.slice(i,j)});i=j;continue}
+  t.push({kind:"other",value:c});i++;
+ }
+ return t;
+}
+function parseDump(source){
+ if(!source.trim())fail("The Lua file is empty.");
+ const t=tokenizeLua(source);
+ let pos=t.findIndex((x,i)=>x.kind==="["&&t[i+1]?.kind==="string"&&t[i+1]?.value==="ownedDecorDump"&&t[i+2]?.kind==="]"&&t[i+3]?.kind==="=");
+ if(pos>=0)pos+=4;else {pos=t.findIndex((x,i)=>x.kind==="word"&&x.value==="ownedDecorDump"&&t[i+1]?.kind==="=");if(pos>=0)pos+=2}
+ if(pos<0)fail("Couldn't find ownedDecorDump. Select the SavedVariables DumpDecor.lua file, not the addon source.");
+ function expect(k){if(t[pos]?.kind!==k)fail("Unexpected Lua record format near token "+pos+".");return t[pos++].value}
+ function value(depth=0){
+  if(depth>40)fail("Lua nesting is too deep."); const x=t[pos];if(!x)fail("Lua file ended unexpectedly.");
+  if(x.kind==="{"){
+   pos++;const obj=Object.create(null);let seq=1;
+   while(t[pos]?.kind!=="}"){
+    if(!t[pos])fail("Unterminated Lua table.");let key;
+    if(t[pos].kind==="["){pos++;key=value(depth+1);expect("]");expect("=")}
+    else if(t[pos].kind==="word"&&t[pos+1]?.kind==="="){key=t[pos++].value;pos++}
+    else key=seq++;
+    if(typeof key!=="number"&&typeof key!=="string")fail("Unsupported Lua table key.");
+    obj[key]=value(depth+1);
+    if(t[pos]?.kind===","||t[pos]?.kind===";")pos++;else if(t[pos]?.kind!=="}")fail("Unexpected Lua table separator.");
+   }pos++;return obj;
+  }
+  pos++;if(x.kind==="number"||x.kind==="string")return x.value;
+  if(x.kind==="word"&&["true","false","nil"].includes(x.value))return x.value==="nil"?null:x.value==="true";
+  fail("Unsupported Lua expression. Only saved data is accepted.");
+ }
+ const owned=value();
+ if(!owned||!owned.entries||typeof owned.entries!=="object")fail("The owned decor table does not contain entries.");
+ const entries=Object.values(owned.entries), byId=new Map(), warnings=[];
+ if(Number.isInteger(owned.count)&&owned.count!==entries.length)fail("Lua entry count does not match the dump. Refresh the export and try again.");
+ const num=(v,k)=>{if(v==null)return null;if(typeof v!=="number"||!Number.isFinite(v)||v<0)fail("Invalid Lua "+k+" field.");return v};
+ let unknown=0,duplicate=0;
+ for(const e of entries){
+  if(!e||typeof e!=="object"||!Number.isSafeInteger(e.decorID)||e.decorID<=0||typeof e.name!=="string"||!e.name.trim())fail("An owned decor record is missing a valid decor ID or name.");
+  const q=num(e.quantity,"quantity"),p=num(e.numPlaced,"numPlaced"),st=num(e.numStored,"numStored"),r=num(e.remainingRedeemable,"remainingRedeemable"),total=num(e.totalOwned,"totalOwned");
+  const physical=[q,p,st].some(v=>v>0),redeem=r>0;
+  if(total===0&&!physical&&!redeem)continue;
+  let category=physical?"place":redeem?"redeem":"verify";
+  if(total==null&&!physical&&!redeem){unknown++;category="verify"}
+  const item={id:e.decorID,name:e.name,q,p,st,r,total,category};
+  if(byId.has(item.id)){duplicate++;const old=byId.get(item.id);if(CATEGORIES.indexOf(item.category)<CATEGORIES.indexOf(old.category))byId.set(item.id,item)}
+  else byId.set(item.id,item);
+ }
+ if(duplicate)warnings.push(duplicate+" extra Lua records shared decor IDs; each ID was counted once (available quantity takes priority).");
+ if(unknown)warnings.push(unknown+" Lua records lacked usable quantity and ownership fields; matching records will require verification.");
+ return {byId,warnings,timestamp:owned.timestamp,entries:entries.length};
+}
+function csvRows(s){
+ s=s.replace(/^\uFEFF/,""); const rows=[];let row=[],field="",quoted=false,afterQuote=false;
+ const finishField=()=>{row.push(field);field="";afterQuote=false};
+ const finishRow=()=>{finishField();if(row.some(x=>x.trim()!==""))rows.push(row);row=[]};
+ for(let i=0;i<s.length;i++){
+  const c=s[i];
+  if(quoted){if(c==='"'){if(s[i+1]==='"'){field+='"';i++}else{quoted=false;afterQuote=true}}else field+=c;continue}
+  if(c===","){finishField();continue}if(c==="\r"||c==="\n"){if(c==="\r"&&s[i+1]==="\n")i++;finishRow();continue}
+  if(afterQuote){if(c===" "||c==="\t")continue;fail("Invalid characters after a quoted CSV field.")}
+  if(c==='"'){if(field!=="")fail("Unexpected quote inside a CSV field.");quoted=true;continue}field+=c;
+ }
+ if(quoted)fail("The CSV contains an unfinished quoted field.");
+ if(row.length||field!==""||afterQuote)finishRow();
+ return rows;
+}
+function parseDfa(source){
+ const rows=csvRows(source);if(!rows.length)fail("The CSV file is empty.");
+ const header=rows.shift(),norm=header.map(x=>x.trim().toLowerCase()),idCol=norm.indexOf("id"),col=norm.indexOf("collected"),named=norm.indexOf("name"),nameCol=named>=0?named:1;
+ if(idCol<0||col<0||nameCol===idCol||nameCol===col||header.length<=nameCol)fail("Expected a Data for Azeroth CSV with ID, decor name and Collected columns.");
+ if(!rows.length) return {byId:new Map(),label:header[nameCol],warnings:["This export contains no decor rows. Check your website filters."]};
+ const byId=new Map(),warnings=[];let dup=0;
+ for(const row of rows){
+  if(row.length!==header.length)fail("A CSV row has the wrong number of columns. Check the export.");
+  const idStr=row[idCol].trim(),id=Number(idStr),status=row[col].trim().toLowerCase(),name=row[nameCol].trim();
+  if(!/^\d+$/.test(idStr)||!Number.isSafeInteger(id)||id<=0||!name)fail("A CSV row is missing a valid decor ID or name.");
+  if(!["collected","not collected"].includes(status))fail("Unknown collection status: "+row[col]+". Export the decor collection again.");
+  const collected=status==="collected",prior=byId.get(id);if(prior){if(prior.collected!==collected)fail("Conflicting collection statuses for decor ID "+id+".");dup++;continue}
+  const get=k=>{const i=norm.indexOf(k);return i>=0?row[i]:""};
+  byId.set(id,{id,name,collected,source:get("source"),sourceType:get("source type"),patch:get("patch")});
+ }
+ if(dup)warnings.push(dup+" duplicate CSV rows were counted once.");
+ return {byId,label:header[nameCol],warnings};
+}
+function compareData(lua,dfa){
+ const groups={place:[],redeem:[],verify:[],absent:[]},warnings=[...lua.warnings,...dfa.warnings];let missing=0,registered=0,nameMismatch=0;
+ for(const d of dfa.byId.values()){
+  const l=lua.byId.get(d.id);
+  if(d.collected){registered++;continue}missing++;
+  if(l&&l.name.toLocaleLowerCase()!==d.name.toLocaleLowerCase())nameMismatch++;
+  groups[l?.category||"absent"].push({...d,lua:l||null,category:l?.category||"absent"});
+ }
+ for(const list of Object.values(groups))list.sort((a,b)=>a.name.localeCompare(b.name)||a.id-b.id);
+ if(nameMismatch)warnings.push(nameMismatch+" matching IDs had different display names. The checklist uses the CSV name.");
+ return {groups,warnings,owned:lua.byId.size,missing,registered,matched:missing-groups.absent.length,label:dfa.label,exportRows:dfa.byId.size};
+}
+function make(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el}
+function setStatus(msg,error=false){$("status").textContent=msg;$("status").classList.toggle("error",error)}
+function updateImport(kind,message,state){$(kind+"State").textContent=message;const z=$(kind+"Drop");z.classList.toggle("loaded",state==="loaded");z.classList.toggle("error",state==="error")}
+async function importFile(file,kind){
+ const token=++serial[kind];files[kind]=null;errors[kind]="";model=null;$("results").hidden=true;$("compare").disabled=true;
+ updateImport(kind,"Reading "+file.name+"…","");
+ try{
+  if(file.size>25*1024*1024)fail("File is larger than 25 MB.");
+  const contents=await file.text();if(token!==serial[kind])return;
+  const parsed=kind==="lua"?parseDump(contents):parseDfa(contents);files[kind]=parsed;
+  updateImport(kind,file.name+" · "+parsed.byId.size.toLocaleString()+" unique entries","loaded");
+ }catch(e){if(token!==serial[kind])return;errors[kind]="Could not read "+file.name+": "+e.message;updateImport(kind,errors[kind],"error")}
+ $("compare").disabled=!(files.lua&&files.csv);
+ if(files.lua&&files.csv)runCompare();else setStatus(errors.lua||errors.csv||"Waiting for the other export.",!!(errors.lua||errors.csv));
+}
+function importDropped(list){
+ let count=0;
+ for(const f of list){const ext=f.name.toLowerCase();if(ext.endsWith(".lua")){importFile(f,"lua");count++}else if(ext.endsWith(".csv")){importFile(f,"csv");count++}}
+ if(!count)setStatus("Drop a .lua or .csv file exported by the supported tools.",true);
+}
+for(const kind of ["lua","csv"]){
+ $(kind+"Input").addEventListener("change",e=>{const f=e.target.files[0];if(f)importFile(f,kind);e.target.value=""});
+ const d=$(kind+"Drop");d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("dragging")});d.addEventListener("dragleave",()=>d.classList.remove("dragging"));d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("dragging");importDropped(e.dataTransfer.files)});
+}
+document.addEventListener("dragover",e=>e.preventDefault());document.addEventListener("drop",e=>{e.preventDefault();if(!e.target.closest(".drop"))importDropped(e.dataTransfer.files)});
+$("compare").addEventListener("click",runCompare);
+$("reset").addEventListener("click",()=>{for(const kind of ["lua","csv"]){serial[kind]++;files[kind]=null;errors[kind]="";updateImport(kind,"Waiting for file","");$(kind+"Input").value=""}model=null;checked.clear();$("results").hidden=true;$("compare").disabled=true;setStatus("Select your two exports to begin.")});
+function runCompare(){
+ if(!files.lua||!files.csv)return;
+ model=compareData(files.lua,files.csv);checked.clear();tab="all";$("search").value="";$("hideDone").checked=false;$("actionStatus").textContent="";
+ const stats=[
+ ["In DumpDecor",model.owned,"Unique owned records",""],
+ ["Uncollected in CSV",model.missing,"Website reports missing",""],
+ ["Discrepancies",model.matched,"Owned or redeemable","amber"],
+ ["Not in Lua",model.groups.absent.length,"No matching owned record",""]
+ ];
+ $("summary").replaceChildren(...stats.map(([label,n,desc,cls])=>{const b=make("div","stat");b.append(make("div","label",label),make("div","value "+cls,n.toLocaleString()),make("div","desc",desc));return b}));
+ const notes=$("notes");notes.replaceChildren();
+ notes.append(make("strong","","Comparison scope"));
+ const ul=make("ul");let messages=[model.exportRows.toLocaleString()+" CSV rows included. "+(model.registered?model.registered.toLocaleString()+" marked Collected were ignored.":"No Collected rows in this export; results cover the exported uncollected rows only."),"Only discrepancies in the uploaded CSV are reported. Older exports, website filters, or redeemable items can cause differences that are not API bugs.",...model.warnings];
+ if(model.label.toLowerCase().includes("decor for "))messages.unshift(model.label);
+ for(const msg of messages)ul.append(make("li","",msg));notes.append(ul);
+ $("results").hidden=false;setStatus("Comparison complete. "+model.matched.toLocaleString()+" matching discrepancies.");
+ render();
+}
+function checklist(){return [...model.groups.place,...model.groups.redeem,...model.groups.verify]}
+function updateProgress(){
+ const all=checklist(),completed=all.filter(x=>checked.has(x.id)).length,pct=all.length?Math.round(100*completed/all.length):0;
+ $("progressLabel").textContent=completed+" / "+all.length+" completed";$("progressBar").style.width=pct+"%";document.querySelector(".progress").setAttribute("aria-valuenow",String(pct));
+ $("copyRemaining").disabled=completed===all.length;$("exportCsv").disabled=all.length===0;$("clearChecks").disabled=completed===0;
+}
+function render(){
+ if(!model)return;
+ const tabLabels=[["all","All discrepancies",model.matched],["place","Place",model.groups.place.length],["redeem","Redeem",model.groups.redeem.length],["verify","Verify",model.groups.verify.length],["absent","Not in Lua",model.groups.absent.length]];
+ $("tabs").replaceChildren(...tabLabels.filter(([id,,count])=>id!=="verify"||count||tab===id).map(([id,label,count])=>{const b=make("button","",label+" ("+count+")");b.setAttribute("aria-pressed",String(tab===id));b.addEventListener("click",()=>{tab=id;render()});return b}));
+ const q=$("search").value.trim().toLocaleLowerCase(),hide=$("hideDone").checked,host=$("groups");host.replaceChildren();
+ const cats=tab==="all"?CATEGORIES.slice(0,3):[tab];let shown=0;
+ for(const cat of cats){
+  const info=GROUPS[cat],items=model.groups[cat].filter(x=>(!q||x.name.toLocaleLowerCase().includes(q)||String(x.id).includes(q))&&(!hide||!checked.has(x.id)));
+  if(!items.length)continue;shown+=items.length;
+  const box=make("div","group"),heading=make("div","group-heading"),labels=make("div");
+  labels.append(make("h3",info.color,info.label),make("p","",info.desc));heading.append(labels,make("span","count",items.length+" items"));box.append(heading);
+  const list=make("div");
+  for(const x of items){
+   const row=make("div","item"+(checked.has(x.id)?" checked":""));
+   if(cat!=="absent"){
+    const check=make("input");check.type="checkbox";check.checked=checked.has(x.id);check.setAttribute("aria-label","Mark "+x.name+" completed");
+    check.addEventListener("change",()=>{if(check.checked)checked.add(x.id);else checked.delete(x.id);if($("hideDone").checked)render();else{row.classList.toggle("checked",check.checked);updateProgress()}});row.append(check);
+   }
+   const texts=make("div","item-text"),meta=["ID "+x.id];
+   if(x.lua){const l=x.lua;if(l.q!=null)meta.push("Qty "+l.q);if(l.r>0)meta.push("Redeemable "+l.r);if(l.p>0)meta.push("Placed "+l.p);if(l.st>0)meta.push("Stored "+l.st)}
+   if(x.source)meta.push(x.source);
+   texts.append(make("div","item-name",x.name),make("div","item-meta",meta.join(" · ")));row.append(texts);
+   const copy=make("button","copy-name","Copy name");copy.addEventListener("click",()=>copyText(x.name,"Copied: "+x.name));row.append(copy);list.append(row);
+  }
+  box.append(list);host.append(box);
+ }
+ if(!shown)host.append(make("div","empty",q||hide?"No matching items to show.":tab==="all"?"No discrepancies found in the uploaded CSV.":"No items in this category."));
+ updateProgress();
+}
+$("search").addEventListener("input",render);$("hideDone").addEventListener("change",render);
+$("clearChecks").addEventListener("click",()=>{checked.clear();render();$("actionStatus").textContent="Checklist reset."});
+async function copyText(str,msg){
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(str);
+  else {const a=make("textarea");a.value=str;a.style.position="fixed";a.style.left="-9999px";document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)throw new Error("Clipboard unavailable")}
+  $("actionStatus").textContent=msg;
+ }catch(e){
+  const a=make("textarea");a.value=str;a.readOnly=true;a.rows=5;a.style.width="100%";$("actionStatus").replaceChildren(make("p","","Automatic copy was blocked. Select and copy the text below."),a);a.focus();a.select();
+ }
+}
+$("copyRemaining").addEventListener("click",()=>{const list=checklist().filter(x=>!checked.has(x.id));if(list.length)copyText(list.map(x=>x.name).join("\n"),"Copied "+list.length+" remaining names.")});
+function escCsv(v){let s=String(v??"");if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+$("exportCsv").addEventListener("click",()=>{
+ const rows=[["Completed","Action","Decor ID","Decor name","Quantity","Placed","Stored","Redeemable","Total owned","Source","Patch"],...checklist().map(x=>[checked.has(x.id)?"Yes":"No",GROUPS[x.category].short,x.id,x.name,x.lua?.q,x.lua?.p,x.lua?.st,x.lua?.r,x.lua?.total,x.source,x.patch])];
+ const blob=new Blob(["\uFEFF"+rows.map(row=>row.map(escCsv).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download="WoW_Decor_Checklist.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$("actionStatus").textContent="Checklist CSV created."
+});
+</script>
+</body>
+</html>
