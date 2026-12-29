@@ -1,20 +1,20 @@
-# DecorDiff
+# WoW Decor Sync Checker
 
 A lightweight, standalone comparison tool for World of Warcraft housing decor collections.
 
 ## About
 
-DecorDiff helps players identify discrepancies between their in-game housing decor collection and the collection displayed on Data for Azeroth.
+WoW Decor Sync Checker helps players identify discrepancies between their in-game housing decor collection and the collection displayed on Data for Azeroth.
 
 Due to a Blizzard API issue, some owned decor may not appear on Data for Azeroth until it has been placed in a player's house at least once.
 
-Instead of manually searching through thousands of decor items, DecorDiff compares your collection exports and automatically identifies discrepancies.
+Instead of manually searching through thousands of decor items, WoW Decor Sync Checker compares your collection exports and automatically identifies discrepancies.
 
-## Why I Created DecorDiff
+## Why I WoW Decor Sync Checker
 
 As an active World of Warcraft decor collector, I kept encountering discrepancies between my in-game housing collection and Data for Azeroth. Manually identifying which decor items were missing became increasingly frustrating and time-consuming as my collection grew.
 
-I created DecorDiff with the assistance of ChatGPT to automate this process and eliminate the unnecessary time spent manually comparing collections. The tool was developed around my own requirements and tested using my personal decor collection.
+I created WoW Decor Sync Checker with the assistance of ChatGPT to automate this process and eliminate the unnecessary time spent manually comparing collections. The tool was developed around my own requirements and tested using my personal decor collection.
 
 Rather than keeping the solution to myself, I decided to make it publicly available in hopes of helping other decor collectors experiencing the same issue.
 
@@ -59,11 +59,11 @@ Rather than keeping the solution to myself, I decided to make it publicly availa
 5. Clear any additional filters that may exclude decor items.
 6. Click the **CSV download option** to export your collection.
 
-> **Note:** DecorDiff can only compare items included in your CSV export. Additional filters may result in incomplete comparison results.
+> **Note:** WoW Decor Sync Checker can only compare items included in your CSV export. Additional filters may result in incomplete comparison results.
 
 ### Step 3: Compare Your Collections
 
-1. Download and open the DecorDiff HTML file in your web browser.
+1. Download and open the WoW Decor Sync Checker HTML file in your web browser.
 2. Drag and drop your `DumpDecor.lua` file and Data for Azeroth CSV file into the tool.
 3. The comparison will run automatically.
 4. Review your results.
@@ -98,7 +98,7 @@ More information about this issue can be found in the [Data for Azeroth issue tr
 
 ## Privacy and Security
 
-DecorDiff was designed with privacy and transparency in mind.
+WoW Decor Sync Checker was designed with privacy and transparency in mind.
 
 - All file processing takes place locally in your browser.
 - No collection data is uploaded to a server.
@@ -114,11 +114,11 @@ The complete source code is publicly available for anyone to inspect and verify.
 
 ## Future Compatibility
 
-DecorDiff does not maintain a hardcoded decor database. Instead, it reads decor IDs and collection information directly from your imported files.
+WoW Decor Sync Checker does not maintain a hardcoded decor database. Instead, it reads decor IDs and collection information directly from your imported files.
 
 This means that newly released decor, patches, and expansions should be supported automatically, provided the export formats remain compatible.
 
-Updates to DecorDiff may be necessary if DumpDecor or Data for Azeroth changes its export structure, or if Blizzard changes how decor ownership is recorded.
+Updates to WoW Decor Sync Checker may be necessary if DumpDecor or Data for Azeroth changes its export structure, or if Blizzard changes how decor ownership is recorded.
 
 For the most accurate results, generate both exports around the same time.
 
@@ -132,7 +132,7 @@ Community feedback, suggestions, and contributions are welcome.
 
 ## Project Maintenance and Support
 
-DecorDiff was created as a personal project and is being shared freely to help the World of Warcraft housing community.
+WoW Decor Sync Checker was created as a personal project and is being shared freely to help the World of Warcraft housing community.
 
 Development and maintenance are provided on a best-effort basis. Although I may attempt to address reported issues or compatibility changes, there is no guarantee that bugs will be fixed, new features will be added, or future updates will be released.
 
@@ -142,19 +142,19 @@ Since the project is open source under the MIT License, community members are we
 
 ## License
 
-DecorDiff is released under the MIT License.
+WoW Decor Sync Checker is released under the MIT License.
 
 You are free to use, modify, and redistribute the tool in accordance with the license.
 
 ## Disclaimer
 
-DecorDiff was developed with AI assistance and has been tested through personal use. While efforts have been made to ensure it functions correctly, bugs, inaccuracies, or compatibility issues may still occur.
+WoW Decor Sync Checker was developed with AI assistance and has been tested through personal use. While efforts have been made to ensure it functions correctly, bugs, inaccuracies, or compatibility issues may still occur.
 
 The tool is provided as-is, without guarantees of accuracy, continued compatibility, or ongoing support.
 
 The source code is publicly available for anyone to inspect, verify, or improve.
 
-DecorDiff is an unofficial community-created utility and is not affiliated with or endorsed by Blizzard Entertainment, Data for Azeroth, or the developers of DumpDecor.
+WoW Decor Sync Checker is an unofficial community-created utility and is not affiliated with or endorsed by Blizzard Entertainment, Data for Azeroth, or the developers of DumpDecor.
 
 ---
 
