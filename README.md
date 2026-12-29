@@ -2,6 +2,8 @@
 
 A lightweight, standalone comparison tool for World of Warcraft housing decor collections.
 
+<img width="3840" height="1822" alt="image" src="https://github.com/user-attachments/assets/e5ca468c-270c-476a-b067-77e3131c5db0" />
+
 ## About
 
 WoW Decor Sync Checker helps players identify discrepancies between their in-game housing decor collection and the collection displayed on Data for Azeroth.
